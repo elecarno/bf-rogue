@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://cie1vhe10xyvv"]
+
+[ext_resource type="PackedScene" uid="uid://cucubylb2wyhw" path="res://prefabs/player.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://dmwkxr5qvi2o" path="res://scripts/projectiles_handler.gd" id="1_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://bacevsyrjec5n" path="res://prefabs/impact.tscn" id="2_aqk2v"]
+[ext_resource type="Texture2D" uid="uid://cf4yittck0d0l" path="res://tex/ui/hud_crosshair.png" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://u7flbw05m4mx" path="res://prefabs/enemy.tscn" id="4_036b0"]
+[ext_resource type="Script" uid="uid://d021wvsi7mmt6" path="res://scripts/hud.gd" id="5_dwbse"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_036b0"]
+albedo_color = Color(1, 0.01975435, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0.0070734024, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tlwt5"]
+material = SubResource("StandardMaterial3D_036b0")
+size = Vector3(0.05, 0.05, 1)
+
+[sub_resource type="MultiMesh" id="MultiMesh_fj7yv"]
+transform_format = 1
+mesh = SubResource("BoxMesh_tlwt5")
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_aqk2v"]
+vertices = PackedVector3Array(-7.750004, 0.5, -3.5, -5.500004, 0.5, -5.75, -5.500004, 0.5, -8.25, -10.500004, 0.5, -3.25, -3.7500038, 0.5, -8.5, -3.7500038, 0.5, -48.75, -15.250004, 0.5, 6.5, -12.750004, 0.5, 6.5, -10.500004, 0.5, -0.75, -48.750004, 0.5, 8, -15.500004, 0.5, 8, -48.750004, 0.5, -48.75, -2.5000038, 0.5, -8.5, -2.2500038, 0.5, -7, 48.999996, 0.5, -7, 48.999996, 0.5, -48.75, -4.500004, 2.5, -7.5, -4.500004, 2.5, -6.5, -3.2500038, 2.5, -6.5, -3.2500038, 2.5, -7.5, -4.250004, 0.5, -7.25, -4.250004, 0.5, -6.5, -3.5000038, 0.5, -6.5, -3.5000038, 0.5, -7.25, -7.250004, 0.5, -3.25, -5.250004, 0.5, -5.25, -2.5000038, 0.5, -5.25, -4.500004, 0.5, 5.5, -4.250004, 0.5, 7.25, -7.250004, 0.5, -0.5, -7.000004, 0.5, 5.5, 48.999996, 0.5, 7.25, -9.500004, 2.5, -2.5, -9.500004, 2.5, -1.5, -8.250004, 2.5, -1.5, -8.250004, 2.5, -2.5, -9.250004, 0.5, -2.25, -9.250004, 0.5, -1.5, -8.500004, 0.5, -1.5, -8.500004, 0.5, -2.25, -12.250004, 0.5, 6.75, -12.250004, 0.5, 7.75, -7.500004, 0.5, 7.5, -7.500004, 0.5, 5.75, -10.250004, 0.5, -0.25, -6.500004, 2.5, 6.5, -6.500004, 2.5, 7.5, -5.250004, 2.5, 7.5, -5.250004, 2.5, 6.5, -6.250004, 0.5, 6.75, -6.250004, 0.5, 7.5, -5.500004, 0.5, 7.5, -5.500004, 0.5, 6.75, -6.750004, 0.5, 8.75, -7.000004, 0.5, 17.5, -6.750004, 0.5, 17.5, -4.500004, 0.5, 8.75, 48.999996, 0.5, 17.25, -14.500004, 2.5, 7.5, -14.500004, 2.5, 8.5, -13.250004, 2.5, 8.5, -13.250004, 2.5, 7.5, -7.500004, 0.5, 8.5, -12.250004, 0.5, 9.5, -12.750004, 0.5, 9.75, -9.500004, 0.5, 18, -9.250004, 0.5, 17.5, -14.250004, 0.5, 7.75, -14.250004, 0.5, 8.5, -13.500004, 0.5, 8.5, -13.500004, 0.5, 7.75, -15.250004, 0.5, 9.75, -9.500004, 0.5, 20.5, -7.750004, 0.5, 49, -48.750004, 0.5, 49, -7.750004, 0.5, 20.75, -6.250004, 0.5, 20.5, 48.999996, 0.5, 49, -6.250004, 0.5, 17.75, -8.500004, 2.5, 18.5, -8.500004, 2.5, 19.5, -7.250004, 2.5, 19.5, -7.250004, 2.5, 18.5, -8.250004, 0.5, 18.75, -8.250004, 0.5, 19.5, -7.500004, 0.5, 19.5, -7.500004, 0.5, 18.75)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(2, 5, 4), PackedInt32Array(8, 7, 6), PackedInt32Array(8, 6, 3), PackedInt32Array(3, 6, 9), PackedInt32Array(6, 10, 9), PackedInt32Array(3, 9, 2), PackedInt32Array(2, 9, 5), PackedInt32Array(5, 9, 11), PackedInt32Array(12, 4, 5), PackedInt32Array(12, 5, 13), PackedInt32Array(13, 5, 14), PackedInt32Array(14, 5, 15), PackedInt32Array(19, 18, 16), PackedInt32Array(16, 18, 17), PackedInt32Array(23, 22, 20), PackedInt32Array(20, 22, 21), PackedInt32Array(25, 24, 1), PackedInt32Array(1, 24, 0), PackedInt32Array(28, 27, 26), PackedInt32Array(25, 26, 24), PackedInt32Array(24, 26, 29), PackedInt32Array(29, 26, 27), PackedInt32Array(29, 27, 30), PackedInt32Array(26, 13, 28), PackedInt32Array(28, 13, 14), PackedInt32Array(28, 14, 31), PackedInt32Array(35, 34, 32), PackedInt32Array(32, 34, 33), PackedInt32Array(39, 38, 36), PackedInt32Array(36, 38, 37), PackedInt32Array(41, 40, 42), PackedInt32Array(42, 40, 43), PackedInt32Array(8, 44, 7), PackedInt32Array(40, 7, 43), PackedInt32Array(43, 7, 30), PackedInt32Array(30, 7, 44), PackedInt32Array(30, 44, 29), PackedInt32Array(48, 47, 45), PackedInt32Array(45, 47, 46), PackedInt32Array(52, 51, 49), PackedInt32Array(49, 51, 50), PackedInt32Array(54, 53, 55), PackedInt32Array(55, 53, 56), PackedInt32Array(31, 57, 56), PackedInt32Array(56, 57, 55), PackedInt32Array(56, 28, 31), PackedInt32Array(61, 60, 58), PackedInt32Array(58, 60, 59), PackedInt32Array(42, 62, 41), PackedInt32Array(41, 62, 63), PackedInt32Array(66, 65, 64), PackedInt32Array(63, 62, 64), PackedInt32Array(64, 62, 53), PackedInt32Array(64, 53, 66), PackedInt32Array(66, 53, 54), PackedInt32Array(70, 69, 67), PackedInt32Array(67, 69, 68), PackedInt32Array(64, 65, 71), PackedInt32Array(71, 65, 72), PackedInt32Array(72, 73, 71), PackedInt32Array(71, 73, 9), PackedInt32Array(9, 73, 74), PackedInt32Array(72, 75, 73), PackedInt32Array(9, 10, 71), PackedInt32Array(75, 76, 73), PackedInt32Array(73, 76, 77), PackedInt32Array(77, 76, 57), PackedInt32Array(57, 78, 55), PackedInt32Array(76, 78, 57), PackedInt32Array(82, 81, 79), PackedInt32Array(79, 81, 80), PackedInt32Array(86, 85, 83), PackedInt32Array(83, 85, 84)]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fj7yv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tlwt5"]
+albedo_color = Color(0.6314126, 0.8828125, 0.5817061, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aqk2v"]
+albedo_color = Color(0.49609375, 0.34720656, 0.20811354, 1)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_f3sb7"]
+
+[sub_resource type="Sky" id="Sky_fj7yv"]
+sky_material = SubResource("PanoramaSkyMaterial_f3sb7")
+
+[sub_resource type="Environment" id="Environment_f3sb7"]
+sky = SubResource("Sky_fj7yv")
+
+[node name="world" type="Node3D" unique_id=959160432]
+
+[node name="projectiles_handler" type="Node3D" parent="." unique_id=832576767]
+script = ExtResource("1_fj7yv")
+impact_particles_scene = ExtResource("2_aqk2v")
+
+[node name="multimesh_tracer" type="MultiMeshInstance3D" parent="projectiles_handler" unique_id=512081431]
+multimesh = SubResource("MultiMesh_fj7yv")
+
+[node name="impact_pool" type="Node3D" parent="projectiles_handler" unique_id=2034157113]
+
+[node name="player" parent="." unique_id=419618311 instance=ExtResource("1_f3sb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29653192, 0)
+
+[node name="level" type="NavigationRegion3D" parent="." unique_id=327715145]
+navigation_mesh = SubResource("NavigationMesh_aqk2v")
+
+[node name="floor" type="CSGBox3D" parent="level" unique_id=157400201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(100, 1, 100)
+material = SubResource("StandardMaterial3D_fj7yv")
+
+[node name="wall" type="CSGBox3D" parent="level" unique_id=2047818277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -50)
+use_collision = true
+size = Vector3(100, 10, 1)
+material = SubResource("StandardMaterial3D_tlwt5")
+
+[node name="wall2" type="CSGBox3D" parent="level" unique_id=864597381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 50)
+use_collision = true
+size = Vector3(100, 10, 1)
+material = SubResource("StandardMaterial3D_tlwt5")
+
+[node name="wall3" type="CSGBox3D" parent="level" unique_id=1301532720]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -50, 4.5, 2.1855694e-06)
+use_collision = true
+size = Vector3(100, 10, 1)
+material = SubResource("StandardMaterial3D_tlwt5")
+
+[node name="wall4" type="CSGBox3D" parent="level" unique_id=300135145]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 50, 4.5, -2.1855694e-06)
+use_collision = true
+size = Vector3(100, 10, 1)
+material = SubResource("StandardMaterial3D_tlwt5")
+
+[node name="crate" type="CSGBox3D" parent="level" unique_id=1849977088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 7)
+use_collision = true
+size = Vector3(2, 2, 2)
+material = SubResource("StandardMaterial3D_aqk2v")
+
+[node name="crate2" type="CSGBox3D" parent="level" unique_id=566052715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, -2)
+use_collision = true
+size = Vector3(2, 2, 2)
+material = SubResource("StandardMaterial3D_aqk2v")
+
+[node name="crate3" type="CSGBox3D" parent="level" unique_id=1125483762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -7)
+use_collision = true
+size = Vector3(2, 2, 2)
+material = SubResource("StandardMaterial3D_aqk2v")
+
+[node name="crate4" type="CSGBox3D" parent="level" unique_id=922014432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1, 8)
+use_collision = true
+size = Vector3(2, 2, 2)
+material = SubResource("StandardMaterial3D_aqk2v")
+
+[node name="crate5" type="CSGBox3D" parent="level" unique_id=1599125243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1, 19)
+use_collision = true
+size = Vector3(2, 2, 2)
+material = SubResource("StandardMaterial3D_aqk2v")
+
+[node name="enemies" type="Node3D" parent="." unique_id=1008768259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30627966, 4.7683716e-07, -8.901415)
+
+[node name="enemy" parent="enemies" unique_id=1149973831 instance=ExtResource("4_036b0")]
+
+[node name="env" type="WorldEnvironment" parent="." unique_id=1470750368]
+environment = SubResource("Environment_f3sb7")
+
+[node name="sun" type="DirectionalLight3D" parent="." unique_id=176299669]
+transform = Transform3D(0.6118488, 0.3720155, -0.69802976, 0, 0.8824931, 0.4703254, 0.79097474, -0.28776804, 0.5399523, 0, 4.415497, 0)
+shadow_enabled = true
+
+[node name="canvas" type="CanvasLayer" parent="." unique_id=24165902]
+
+[node name="hud" type="Control" parent="canvas" unique_id=1416281463]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_dwbse")
+
+[node name="crosshair" type="TextureRect" parent="canvas/hud" unique_id=1111784971]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_tlwt5")
+
+[node name="hit" type="TextureRect" parent="canvas/hud" unique_id=887727530]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 0.012145996
+offset_top = -18.24765
+offset_right = 26.012146
+offset_bottom = 7.75235
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.7853982
+texture = ExtResource("3_tlwt5")
+
+[node name="hit_timer" type="Timer" parent="canvas/hud" unique_id=1330140294]
+wait_time = 0.1
+one_shot = true
+
+[node name="ammo" type="Label" parent="canvas/hud" unique_id=113758361]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -123.69568
+offset_top = -77.0
+offset_right = -19.0
+offset_bottom = -21.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "16/16"
+horizontal_alignment = 2
+resize_font_to_fit = true
+
+[connection signal="timeout" from="canvas/hud/hit_timer" to="canvas/hud" method="_on_hit_timer_timeout"]
