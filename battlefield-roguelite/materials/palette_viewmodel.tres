@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://0ae0xqgj68gf"]
+
+[ext_resource type="Texture2D" uid="uid://bf5r64o74m2v4" path="res://resurrect-64-8x.png" id="1_82ljt"]
+
+[resource]
+albedo_texture = ExtResource("1_82ljt")
+use_z_clip_scale = true
+z_clip_scale = 0.5
